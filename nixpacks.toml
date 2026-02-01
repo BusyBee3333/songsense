@@ -1,0 +1,12 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "ffmpeg", "python311", "python311Packages.yt-dlp", "curl"]
+cmds = ["chmod +x setup.sh", "./setup.sh || echo 'Setup script failed, continuing anyway'"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm start"
